@@ -1,0 +1,416 @@
+
+
+xml
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1000, initial-scale=1.0">
+  <title>Coaching Canvas – Matt Kimball</title>
+  <style>
+    :root {
+      --bg: #fff;
+      --card-bg: #f8fafc;
+      --accent: #2a91c2;
+      --accent-soft: #e6f2fa;
+      --positive: #3da98a;
+      --positive-soft: #eafaf4;
+      --grey: #697180;
+      --muted: #a2aabb;
+      --border: #e3e7ec;
+      --shadow: 0 2px 12px 0 rgba(42,145,194,0.06);
+      --radius: 16px;
+      --space: 28px;
+      --space-sm: 16px;
+      --maxw: 1000px;
+      --font: 'Inter', 'Roboto', 'Helvetica Neue', system-ui, Arial, sans-serif;
+      --base-size: 16px;
+      --lh: 1.5;
+    }
+
+    body {
+      background: var(--bg);
+      color: #1a2233;
+      font-family: var(--font);
+      font-size: var(--base-size);
+      line-height: var(--lh);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: var(--space) var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space);
+    }
+
+    /* Card styles */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: var(--space-sm) var(--space);
+      margin: 0;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6em;
+    }
+
+    /* Header */
+    .header {
+      background: var(--accent-soft);
+      border-left: 6px solid var(--accent);
+      flex-direction: row;
+      align-items: flex-start;
+      gap: var(--space);
+      padding-top: var(--space-sm);
+      padding-bottom: var(--space-sm);
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.98em;
+      margin-bottom: 0.2em;
+    }
+    .series-badge {
+      display: inline-block;
+      background: var(--positive-soft);
+      color: var(--positive);
+      font-size: 0.93em;
+      font-weight: 500;
+      border-radius: var(--radius);
+      padding: 0.23em 0.98em;
+      margin-top: 0.15em;
+      letter-spacing: .03em;
+    }
+    /* Grid layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space);
+    }
+    .grid-2 > .card {
+      margin: 0;
+    }
+    .column-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space);
+    }
+    @media (max-width: 790px) {
+      .grid-2, .column-list {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+      .container {
+        padding: var(--space-sm) var(--space-sm);
+      }
+    }
+    /* Section headings */
+    .card h2, .card h3 {
+      color: var(--accent);
+      font-weight: 600;
+      margin: 0.1em 0 0.4em 0;
+    }
+    .card h3 {
+      font-size: 1.08em;
+    }
+    /* Table */
+    .action-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin-top: 0.2em;
+      margin-bottom: 0.4em;
+    }
+    .action-table th, .action-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 0.65em 0.7em;
+      text-align: left;
+      font-size: 0.99em;
+    }
+    .action-table th {
+      color: var(--grey);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+    .action-table td {
+      background: var(--card-bg);
+    }
+    /* Table badges */
+    .mini-badges {
+      display: flex;
+      gap: 0.6em;
+      margin-top: 0.38em;
+      margin-bottom: 0.2em;
+    }
+    .mini-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      font-size: 0.97em;
+      padding: 0.12em 0.87em;
+      font-weight: 500;
+      line-height: 1.35;
+      display: inline-block;
+    }
+    .mini-badge.positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    /* List icons */
+    ul, ol {
+      margin: 0.2em 0 0.2em 1.1em;
+      padding-left: 1.1em;
+    }
+    li {
+      margin: 0.19em 0;
+      position: relative;
+    }
+    li::marker {
+      color: var(--accent);
+    }
+    .icon-dot {
+      width: 0.74em;
+      height: 0.74em;
+      display: inline-block;
+      background: var(--accent);
+      border-radius: 50%;
+      margin-right: 0.38em;
+      vertical-align: middle;
+    }
+    /* Sub-bullets/icons for insights */
+    .insight-list li {
+      margin-bottom: 0.26em;
+    }
+    .sub-bullet {
+      color: var(--grey);
+      font-size: 0.97em;
+      margin-left: 1.2em;
+      position: relative;
+    }
+    .sub-bullet::before {
+      content: "–";
+      color: var(--muted);
+      margin-right: 0.48em;
+      font-size: 1em;
+    }
+    /* Print-friendly and general adjustments */
+    @media print {
+      body {
+        background: #fff !important;
+      }
+      .container {
+        box-shadow: none;
+        padding: 0 0;
+      }
+      .card, .header {
+        box-shadow: none;
+        border: 1px solid #ced4da;
+        page-break-inside: avoid;
+      }
+    }
+    /* Footer */
+    footer {
+      text-align: right;
+      color: var(--muted);
+      font-size: 0.95em;
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- Header Section -->
+  <section class="card header">
+    <div style="flex:1;">
+      <h1 style="margin-bottom:0.2em;">Coaching Canvas – Matt Kimball</h1>
+      <div class="meta">Michael Smith · Black House Advisory · Session #1 · 10 Nov 2025</div>
+      <span class="series-badge">Foundation → Options → Decisions → Implementation</span>
+    </div>
+  </section>
+
+  <!-- Vision & Drivers -->
+  <!-- ======================= -->
+  <div class="grid-2">
+    <!-- Long-Term Vision Card -->
+    <section class="card">
+      <h2>Long-Term Vision<br><span style="color:var(--grey);font-size:0.85em;">(5–10 Years)</span></h2>
+      <ul>
+        <li>Pursue fulfilling roles that balance impact and personal wellbeing</li>
+        <li>Maintain high energy and learning across changing professional seasons</li>
+        <li>Contribute strategically to sport and community leadership</li>
+      </ul>
+    </section>
+
+    <!-- Key Drivers & Anchors Card -->
+    <section class="card">
+      <h2>Key Drivers &amp; Anchors</h2>
+      <ul>
+        <li>Core values: Integrity, learning, service, adaptability</li>
+        <li>Sustained motivation from problem-solving, relationships, and purposeful challenge</li>
+        <li>Clear sense of “enough” and commitment to family, craft, and growth</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- Key Insights from Session -->
+  <!-- ========================== -->
+  <section class="card">
+    <h2>Key Insights from Session</h2>
+    <div class="column-list">
+      <ul class="insight-list">
+        <li>
+          Season of shift: moving beyond achievement metrics
+          <div class="sub-bullet">Desire for evolved legacy (not just titles or status)</div>
+        </li>
+        <li>
+          Energy patterns are closely tied to learning and “third spaces”
+          <div class="sub-bullet">Recognised high/low energy triggers</div>
+        </li>
+        <li>
+          Portfolio approach to work sustains engagement and reduces fatigue
+        </li>
+      </ul>
+      <ul class="insight-list">
+        <li>
+          Tension between ambition and sense of “enough”
+          <div class="sub-bullet">Need for clearer boundary-setting</div>
+        </li>
+        <li>
+          Trade-offs required between breadth of influence and depth of mastery
+        </li>
+        <li>
+          Balancing stewardship with personal renewal
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Focus for This Series -->
+  <!-- ========================== -->
+  <section class="card">
+    <h2>Focus for This Series</h2>
+    <div style="margin-bottom:0.55em;">
+      Key Developmental Theme: <span style="color:var(--accent);">How to sustain performance, learning, and energy in the “back third” of career</span>
+    </div>
+    <ul>
+      <li>Clarify sources and limits of energy, learning, and renewal</li>
+      <li>Define a “Good Decade” and actionable milestones</li>
+      <li>Build intentional transitions for vitality and impact</li>
+    </ul>
+    <!-- KPI badges -->
+    <div class="mini-badges">
+      <span class="mini-badge positive">Energy ≥ 7/10</span>
+      <span class="mini-badge">2 learning inputs/quarter</span>
+      <span class="mini-badge">Weekly check-in (self/coach)</span>
+    </div>
+  </section>
+
+  <!-- Action Plan Table -->
+  <!-- ========================== -->
+  <section class="card">
+    <h2>Action Plan</h2>
+    <table class="action-table">
+      <thead>
+        <tr>
+          <th>Action</th>
+          <th>Purpose</th>
+          <th>Owner</th>
+          <th>Due Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Draft “Good Decade” outline</td>
+          <td>Clarify long-term direction and define anchors</td>
+          <td>Matt</td>
+          <td>24 Nov 2025</td>
+        </tr>
+        <tr>
+          <td>Complete Even Swaps table</td>
+          <td>Make key trade-offs explicit and visible</td>
+          <td>Matt</td>
+          <td>24 Nov 2025</td>
+        </tr>
+        <tr>
+          <td>Log high/low energy moments</td>
+          <td>Map triggers and patterns for coaching</td>
+          <td>Matt</td>
+          <td>Weekly</td>
+        </tr>
+        <tr>
+          <td>Trial a “third space” activity</td>
+          <td>Boost renewal and creative thinking</td>
+          <td>Matt</td>
+          <td>By next session</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Decision Framework -->
+  <!-- ======================= -->
+  <section class="card">
+    <h2>Decision Framework</h2>
+    <div>
+      <strong>Even Swaps</strong>: Structured comparison of options by actively trading one attribute for another, clarifying values and necessary trade-offs.
+    </div>
+    <ul>
+      <li>Identify criteria that matter for decision</li>
+      <li>Articulate acceptable “swaps” between priorities</li>
+      <li>Reduce each option to comparable outcomes</li>
+      <li>Focus on values fit, not just outcomes</li>
+    </ul>
+  </section>
+
+  <!-- Measures & Signals -->
+  <!-- ======================= -->
+  <section class="card">
+    <h2>Measures &amp; Signals</h2>
+    <ul>
+      <li>Fortnightly energy self-score</li>
+      <li>Learning engagement tracked quarterly</li>
+      <li>Mix of project/role exposures each season</li>
+      <li>Reflective check-ins documented</li>
+    </ul>
+  </section>
+
+  <!-- Reflection Questions -->
+  <section class="card">
+    <h2>Reflection Questions</h2>
+    <ul>
+      <li>What would “enough” look like at this stage?</li>
+      <li>Where are you most alive and curious?</li>
+      <li>What risks are worth taking now?</li>
+      <li>What roles or environments energise you most?</li>
+      <li>How will you know progress feels real?</li>
+    </ul>
+  </section>
+
+  <!-- Next Session Plan -->
+  <section class="card">
+    <h2>Next Session Plan</h2>
+    <ol>
+      <li>Review “Good Decade” outline and energy logs</li>
+      <li>Work through Even Swaps perspectives</li>
+      <li>Check-in on third-space activity experiment</li>
+      <li>Align on next-phase learning or challenge</li>
+    </ol>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    Prepared by Michael Smith &middot; This canvas evolves with the work.<br>
+    Updated 10 November 2025
+  </footer>
+</div>
+</body>
+</html>
