@@ -1,416 +1,893 @@
-
-
-xml
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=1000, initial-scale=1.0">
-  <title>Coaching Canvas – Matt Kimball</title>
-  <style>
-    :root {
-      --bg: #fff;
-      --card-bg: #f8fafc;
-      --accent: #2a91c2;
-      --accent-soft: #e6f2fa;
-      --positive: #3da98a;
-      --positive-soft: #eafaf4;
-      --grey: #697180;
-      --muted: #a2aabb;
-      --border: #e3e7ec;
-      --shadow: 0 2px 12px 0 rgba(42,145,194,0.06);
-      --radius: 16px;
-      --space: 28px;
-      --space-sm: 16px;
-      --maxw: 1000px;
-      --font: 'Inter', 'Roboto', 'Helvetica Neue', system-ui, Arial, sans-serif;
-      --base-size: 16px;
-      --lh: 1.5;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michael & Matt: Coaching Canvas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    body {
-      background: var(--bg);
-      color: #1a2233;
-      font-family: var(--font);
-      font-size: var(--base-size);
-      line-height: var(--lh);
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      box-sizing: border-box;
-    }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
 
-    .container {
-      max-width: var(--maxw);
-      margin: 0 auto;
-      padding: var(--space) var(--space-sm);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space);
-    }
+        .canvas-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
 
-    /* Card styles */
-    .card {
-      background: var(--card-bg);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: var(--space-sm) var(--space);
-      margin: 0;
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 0.6em;
-    }
+        .canvas-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
 
-    /* Header */
-    .header {
-      background: var(--accent-soft);
-      border-left: 6px solid var(--accent);
-      flex-direction: row;
-      align-items: flex-start;
-      gap: var(--space);
-      padding-top: var(--space-sm);
-      padding-bottom: var(--space-sm);
-    }
-    .meta {
-      color: var(--muted);
-      font-size: 0.98em;
-      margin-bottom: 0.2em;
-    }
-    .series-badge {
-      display: inline-block;
-      background: var(--positive-soft);
-      color: var(--positive);
-      font-size: 0.93em;
-      font-weight: 500;
-      border-radius: var(--radius);
-      padding: 0.23em 0.98em;
-      margin-top: 0.15em;
-      letter-spacing: .03em;
-    }
-    /* Grid layouts */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space);
-    }
-    .grid-2 > .card {
-      margin: 0;
-    }
-    .column-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space);
-    }
-    @media (max-width: 790px) {
-      .grid-2, .column-list {
-        grid-template-columns: 1fr;
-        gap: var(--space-sm);
-      }
-      .container {
-        padding: var(--space-sm) var(--space-sm);
-      }
-    }
-    /* Section headings */
-    .card h2, .card h3 {
-      color: var(--accent);
-      font-weight: 600;
-      margin: 0.1em 0 0.4em 0;
-    }
-    .card h3 {
-      font-size: 1.08em;
-    }
-    /* Table */
-    .action-table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      margin-top: 0.2em;
-      margin-bottom: 0.4em;
-    }
-    .action-table th, .action-table td {
-      border-bottom: 1px solid var(--border);
-      padding: 0.65em 0.7em;
-      text-align: left;
-      font-size: 0.99em;
-    }
-    .action-table th {
-      color: var(--grey);
-      background: var(--accent-soft);
-      font-weight: 600;
-    }
-    .action-table td {
-      background: var(--card-bg);
-    }
-    /* Table badges */
-    .mini-badges {
-      display: flex;
-      gap: 0.6em;
-      margin-top: 0.38em;
-      margin-bottom: 0.2em;
-    }
-    .mini-badge {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-radius: 999px;
-      font-size: 0.97em;
-      padding: 0.12em 0.87em;
-      font-weight: 500;
-      line-height: 1.35;
-      display: inline-block;
-    }
-    .mini-badge.positive {
-      background: var(--positive-soft);
-      color: var(--positive);
-    }
-    /* List icons */
-    ul, ol {
-      margin: 0.2em 0 0.2em 1.1em;
-      padding-left: 1.1em;
-    }
-    li {
-      margin: 0.19em 0;
-      position: relative;
-    }
-    li::marker {
-      color: var(--accent);
-    }
-    .icon-dot {
-      width: 0.74em;
-      height: 0.74em;
-      display: inline-block;
-      background: var(--accent);
-      border-radius: 50%;
-      margin-right: 0.38em;
-      vertical-align: middle;
-    }
-    /* Sub-bullets/icons for insights */
-    .insight-list li {
-      margin-bottom: 0.26em;
-    }
-    .sub-bullet {
-      color: var(--grey);
-      font-size: 0.97em;
-      margin-left: 1.2em;
-      position: relative;
-    }
-    .sub-bullet::before {
-      content: "–";
-      color: var(--muted);
-      margin-right: 0.48em;
-      font-size: 1em;
-    }
-    /* Print-friendly and general adjustments */
-    @media print {
-      body {
-        background: #fff !important;
-      }
-      .container {
-        box-shadow: none;
-        padding: 0 0;
-      }
-      .card, .header {
-        box-shadow: none;
-        border: 1px solid #ced4da;
-        page-break-inside: avoid;
-      }
-    }
-    /* Footer */
-    footer {
-      text-align: right;
-      color: var(--muted);
-      font-size: 0.95em;
-      margin-top: var(--space-sm);
-      margin-bottom: var(--space-sm);
-      padding-top: var(--space-sm);
-    }
-  </style>
+        .canvas-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .canvas-header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+
+        .canvas-header .context {
+            font-size: 1em;
+            opacity: 0.85;
+            font-style: italic;
+        }
+
+        .canvas-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .canvas-section {
+            padding: 30px;
+            border: 1px solid #e8e8e8;
+            min-height: 300px;
+        }
+
+        .canvas-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .insight-box {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            margin: 15px 0;
+        }
+
+        .insight-box.critical {
+            background: #fff4e6;
+            border-left-color: #f39c12;
+        }
+
+        .insight-box.synergy {
+            background: #e8f5e8;
+            border-left-color: #27ae60;
+        }
+
+        .insight-box.tension {
+            background: #fff3cd;
+            border-left-color: #f39c12;
+        }
+
+        .profile-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .profile-card.michael {
+            border-left-color: #3498db;
+        }
+
+        .profile-card.matt {
+            border-left-color: #e74c3c;
+        }
+
+        .profile-card h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .virtue-list {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .virtue-list li {
+            margin: 5px 0;
+            line-height: 1.6;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .comparison-item h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .shared-virtue {
+            background: #e8f5e8;
+            padding: 12px 15px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border-left: 4px solid #27ae60;
+        }
+
+        .different-virtue {
+            background: #fff3cd;
+            padding: 12px 15px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border-left: 4px solid #f39c12;
+        }
+
+        .complementary-virtue {
+            background: #e3f2fd;
+            padding: 12px 15px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border-left: 4px solid #2196f3;
+        }
+
+        .implication-item {
+            background: #f3e5f5;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #9c27b0;
+        }
+
+        .implication-item h4 {
+            color: #9c27b0;
+            margin-bottom: 8px;
+        }
+
+        .quote {
+            font-style: italic;
+            color: #666;
+            padding-left: 15px;
+            border-left: 3px solid #ddd;
+            margin: 10px 0;
+        }
+
+        .archetype-box {
+            background: linear-gradient(135deg, #fff5f5, #ffe6f0);
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #e91e63;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .archetype-box h3 {
+            color: #e91e63;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .archetype-box p {
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        .warning-box {
+            background: #ffebee;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+
+        .warning-box h4 {
+            color: #e74c3c;
+            margin-bottom: 10px;
+        }
+
+        .matrix-visual {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .matrix-row {
+            display: grid;
+            grid-template-columns: 150px 1fr 1fr;
+            gap: 10px;
+            margin: 10px 0;
+            align-items: center;
+        }
+
+        .matrix-label {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .matrix-cell {
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        .matrix-cell.michael {
+            background: #d1ecf1;
+            border: 2px solid #3498db;
+        }
+
+        .matrix-cell.matt {
+            background: #f8d7da;
+            border: 2px solid #e74c3c;
+        }
+
+        .matrix-cell.shared {
+            background: #d4edda;
+            border: 2px solid #27ae60;
+            font-weight: bold;
+        }
+
+        .working-principles {
+            background: linear-gradient(135deg, #f8f9ff, #fff8f9);
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .working-principles h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .principle-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+        }
+
+        .principle-item strong {
+            color: #667eea;
+        }
+
+        @media (max-width: 968px) {
+            .canvas-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .canvas-header h1 {
+                font-size: 2em;
+            }
+
+            .matrix-row {
+                grid-template-columns: 1fr;
+            }
+
+            .matrix-label {
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 <body>
-<div class="container">
-  <!-- Header Section -->
-  <section class="card header">
-    <div style="flex:1;">
-      <h1 style="margin-bottom:0.2em;">Coaching Canvas – Matt Kimball</h1>
-      <div class="meta">Michael Smith · Black House Advisory · Session #1 · 10 Nov 2025</div>
-      <span class="series-badge">Foundation → Options → Decisions → Implementation</span>
+    <div class="canvas-container">
+        <div class="canvas-header">
+            <h1>Michael & Matt: Coaching Canvas</h1>
+            <div class="subtitle">Virtue-Based Coaching Relationship Analysis</div>
+            <div class="context">Rio Tinto Senior Executive Development | December 2025</div>
+        </div>
+        
+        <div class="canvas-grid">
+            <div class="canvas-section full-width">
+                <h2>🎯 Context & Purpose</h2>
+                <div class="insight-box">
+                    <p><strong>The Work:</strong> Matt Kimble, a very senior executive at Rio Tinto, is working with Michael Smith to think through what the next decade means professionally and personally. This is not problem-solving coaching—it is futures thinking, legacy consideration, and integration of who Matt has become with who he wants to become.</p>
+                </div>
+                
+                <div class="quote">
+                    "Let's do some thinking about naming the next decade and start to think through professional and personal goals." — Matt Kimble
+                </div>
+
+                <p style="margin-top: 15px;">Both have completed forced choice virtues assessments, revealing their character patterns and leadership philosophies. This canvas examines how their virtues profiles create both complementarity and potential tensions in their working relationship.</p>
+            </div>
+
+            <div class="canvas-section">
+                <h2>👤 Michael: "The Reflective Servant"</h2>
+                
+                <div class="profile-card michael">
+                    <h3>Dominant Virtues Pattern</h3>
+                    <ul class="virtue-list">
+                        <li><strong>Reflective Restraint:</strong> Temperance, Patience, Prudence, Acceptance, Open-mindedness</li>
+                        <li><strong>Service Orientation:</strong> Humility, Collaboration, Generosity, Compassion, Service</li>
+                        <li><strong>Intellectual Depth:</strong> Theoretical wisdom, Intellectual curiosity, Truthfulness</li>
+                    </ul>
+                </div>
+
+                <div class="archetype-box">
+                    <h3>"Intellectual Rigour and Truthfulness, Moderated by Calmness and Humility"</h3>
+                    <p>— Michael's self-description</p>
+                </div>
+
+                <div class="profile-card michael">
+                    <h3>Key Characteristics</h3>
+                    <p><strong>Leads by:</strong> Creating space for others, asking genuinely curious questions, serving clients' interests</p>
+                    <p><strong>Decision style:</strong> Prefers pause over push, understanding over premature action</p>
+                    <p><strong>Ambition:</strong> Ambitious about understanding and frameworks that help others, not personal visibility</p>
+                </div>
+
+                <div class="quote">
+                    "You want your thinking to have impact, but through others' success rather than your own prominence."
+                </div>
+            </div>
+
+            <div class="canvas-section">
+                <h2>👤 Matt: "The Wise Steward"</h2>
+                
+                <div class="profile-card matt">
+                    <h3>Dominant Virtues Pattern</h3>
+                    <ul class="virtue-list">
+                        <li><strong>Reflective Wisdom:</strong> Temperance, Patience, Theoretical wisdom, Prudence, Acceptance, Open-mindedness</li>
+                        <li><strong>Facilitative Leadership:</strong> Collaboration, Service, Diplomacy, Practical help</li>
+                        <li><strong>Intellectual + Pragmatic:</strong> Intellectual curiosity, Impact over excellence, Flexibility</li>
+                    </ul>
+                </div>
+
+                <div class="archetype-box">
+                    <h3>"A Watch Point on Long-Slaying for My Frodo"</h3>
+                    <p>— Matt's reflection on service orientation</p>
+                </div>
+
+                <div class="profile-card matt">
+                    <h3>Key Characteristics</h3>
+                    <p><strong>Leads by:</strong> Facilitating rather than directing, enabling others, diplomatic stakeholder management</p>
+                    <p><strong>Decision style:</strong> Patient deliberation, holding complexity, resisting premature closure</p>
+                    <p><strong>Ambition:</strong> Wants meaningful impact without sacrificing sustainability (Magnanimity + Contentment)</p>
+                </div>
+
+                <div class="quote">
+                    "Service and reciprocity was the most difficult choice... a watch point on long-slaying for my Frodo."
+                </div>
+            </div>
+
+            <div class="canvas-section full-width">
+                <h2>🤝 Virtues Comparison: Shared Foundation</h2>
+                
+                <div class="matrix-visual">
+                    <h3 style="margin-bottom: 20px; color: #667eea;">Virtue-by-Virtue Alignment</h3>
+                    
+                    <div class="matrix-row">
+                        <div class="matrix-label">Character Foundation</div>
+                        <div class="matrix-cell shared">Temperance (both)</div>
+                        <div class="matrix-cell">Michael: Humility | Matt: Magnanimity</div>
+                    </div>
+
+                    <div class="matrix-row">
+                        <div class="matrix-label"></div>
+                        <div class="matrix-cell shared">Generosity (both)</div>
+                        <div class="matrix-cell shared">Truthfulness (both)</div>
+                    </div>
+
+                    <div class="matrix-row">
+                        <div class="matrix-label">Decision-Making</div>
+                        <div class="matrix-cell shared">Patience (both)</div>
+                        <div class="matrix-cell shared">Theoretical wisdom (both)</div>
+                    </div>
+
+                    <div class="matrix-row">
+                        <div class="matrix-label"></div>
+                        <div class="matrix-cell shared">Open-mindedness (both)</div>
+                        <div class="matrix-cell shared">Prudence (both)</div>
+                    </div>
+
+                    <div class="matrix-row">
+                        <div class="matrix-label">Work Approach</div>
+                        <div class="matrix-cell shared">Contentment (both)</div>
+                        <div class="matrix-cell shared">Ambition (both)</div>
+                    </div>
+
+                    <div class="matrix-row">
+                        <div class="matrix-label"></div>
+                        <div class="matrix-cell shared">Impact (both)</div>
+                        <div class="matrix-cell shared">Acceptance (both)</div>
+                    </div>
+
+                    <div class="matrix-row">
+                        <div class="matrix-label">Social Virtues</div>
+                        <div class="matrix-cell shared">Collaboration (both)</div>
+                        <div class="matrix-cell">Michael: Compassion | Matt: Practical help</div>
+                    </div>
+
+                    <div class="matrix-row">
+                        <div class="matrix-label"></div>
+                        <div class="matrix-cell shared">Service (both)</div>
+                        <div class="matrix-cell">Michael: Advocacy | Matt: Diplomacy</div>
+                    </div>
+
+                    <div class="matrix-row">
+                        <div class="matrix-label">Personal Growth</div>
+                        <div class="matrix-cell shared">Self-acceptance (both)</div>
+                        <div class="matrix-cell">Michael: Self-criticism | Matt: Self-compassion</div>
+                    </div>
+
+                    <div class="matrix-row">
+                        <div class="matrix-label"></div>
+                        <div class="matrix-cell shared">Intellectual curiosity (both)</div>
+                        <div class="matrix-cell">Michael: Consistency | Matt: Flexibility</div>
+                    </div>
+                </div>
+
+                <div class="insight-box synergy">
+                    <strong>Remarkable Alignment:</strong> Michael and Matt share 14 out of 20 virtues choices. This creates extraordinary mutual understanding and shared worldview. They will intuitively understand each other's decision-making processes, values tensions, and leadership philosophies.
+                </div>
+            </div>
+
+            <div class="canvas-section full-width">
+                <h2>✨ What the Shared Virtues Create</h2>
+
+                <div class="comparison-grid">
+                    <div>
+                        <div class="shared-virtue">
+                            <strong>Mutual Intellectual Respect</strong><br>
+                            Both value theoretical wisdom and intellectual curiosity. They will engage ideas deeply, explore underlying principles, and avoid superficial solutions. Conversations will be substantive and energizing for both.
+                        </div>
+
+                        <div class="shared-virtue">
+                            <strong>Patience with Complexity</strong><br>
+                            Neither rushes to closure. Both are comfortable holding ambiguity, exploring multiple perspectives, and letting understanding emerge. This enables deep work on Matt's futures thinking.
+                        </div>
+
+                        <div class="shared-virtue">
+                            <strong>Service Orientation</strong><br>
+                            Both prioritize serving others over personal recognition. Michael naturally positions himself to enable Matt's success; Matt will appreciate this rather than expecting self-promotion.
+                        </div>
+
+                        <div class="shared-virtue">
+                            <strong>Ambition-Contentment Balance</strong><br>
+                            Both want significant impact but resist unsustainable effort. This shared understanding means Michael won't push Matt toward relentless achievement, but will help him find ambitious goals worth pursuing.
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="shared-virtue">
+                            <strong>Truthfulness + Open-mindedness</strong><br>
+                            Both value honest exploration of difficult truths while remaining genuinely open to reconsidering positions. This creates psychological safety for examining hard questions.
+                        </div>
+
+                        <div class="shared-virtue">
+                            <strong>Collaborative Approach</strong><br>
+                            Neither operates through dominance. Both prefer building consensus and ensuring voices are heard. The coaching relationship will feel like partnership.
+                        </div>
+
+                        <div class="shared-virtue">
+                            <strong>Impact Focus</strong><br>
+                            Both chose impact over excellence—meaningful difference matters more than technical perfection. This aligns their definition of success.
+                        </div>
+
+                        <div class="shared-virtue">
+                            <strong>Self-Acceptance Foundation</strong><br>
+                            Both work with their nature rather than fighting it. This creates realistic development conversations rather than transformation fantasies.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="canvas-section full-width">
+                <h2>⚡ The Critical Differences: Where Tension and Growth Live</h2>
+
+                <div class="comparison-grid">
+                    <div class="different-virtue">
+                        <h4>Humility vs. Magnanimity</h4>
+                        <p><strong>Michael:</strong> Humility—positions himself as still learning, not as expert</p>
+                        <p><strong>Matt:</strong> Magnanimity—having ambitious vision and inspiring others toward great achievements</p>
+                        <p><strong>Implication:</strong> Matt may need Michael to be more directive about "here is what I think you should do" rather than endless questioning. Michael may need to trust his expertise more visibly.</p>
+                    </div>
+
+                    <div class="different-virtue">
+                        <h4>Compassion vs. Practical Help</h4>
+                        <p><strong>Michael:</strong> Compassion—deep empathy and emotional connection</p>
+                        <p><strong>Matt:</strong> Practical help—concrete assistance and problem-solving</p>
+                        <p><strong>Implication:</strong> Michael may offer emotional understanding when Matt wants practical frameworks. Matt may need to articulate when he needs tools versus empathy.</p>
+                    </div>
+
+                    <div class="different-virtue">
+                        <h4>Advocacy vs. Diplomacy</h4>
+                        <p><strong>Michael:</strong> Advocacy—speaking up publicly against injustice</p>
+                        <p><strong>Matt:</strong> Diplomacy—working behind scenes to create change</p>
+                        <p><strong>Implication:</strong> Michael may push Matt toward more public courage than feels natural. This could be developmental—or it could miss that Matt's diplomatic approach is more effective at his level.</p>
+                    </div>
+
+                    <div class="different-virtue">
+                        <h4>Self-Criticism vs. Self-Compassion</h4>
+                        <p><strong>Michael:</strong> Self-criticism—rigorous examination of shortcomings</p>
+                        <p><strong>Matt:</strong> Self-compassion—understanding failures in context, treating self with kindness</p>
+                        <p><strong>Implication:</strong> Michael may be harder on himself than Matt, potentially modeling self-criticism Matt has moved beyond. Matt's self-compassion may help Michael develop this virtue.</p>
+                    </div>
+
+                    <div class="different-virtue">
+                        <h4>Consistency vs. Flexibility</h4>
+                        <p><strong>Michael:</strong> Consistency—expressing values the same way regardless of context</p>
+                        <p><strong>Matt:</strong> Flexibility—adapting approach to different situations</p>
+                        <p><strong>Implication:</strong> Michael may value clear commitments; Matt may see them as constraining. This difference could create productive tension about what is truly non-negotiable.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="canvas-section full-width">
+                <h2>🎭 The Parallel Patterns: Shared Blind Spots</h2>
+
+                <div class="warning-box">
+                    <h4>⚠️ Both Under-Index on Decisive Action</h4>
+                    <p>Both chose temperance, patience, prudence, and acceptance over courage, righteous indignation, decisiveness, and resilience. This creates a shared preference for reflective deliberation over immediate action.</p>
+                    <p><strong>Strength:</strong> Neither will rush Matt to premature decisions. They will honor complexity.</p>
+                    <p><strong>Risk:</strong> They may over-privilege understanding and under-value bold moves. Neither may push Matt when push is needed. Their shared comfort with ambiguity could enable endless exploration without decision.</p>
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Both Struggle with Service Boundaries</h4>
+                    <p>Both chose service over reciprocity. Michael noted this could mean "acting more in my own interests than the group." Matt wrote "a watch point on long-slaying for my Frodo."</p>
+                    <p><strong>Both are aware of the risk—but awareness doesn't always prevent it.</strong></p>
+                    <p><strong>Implication:</strong> Michael may not adequately push Matt on reciprocity because Michael has the same pattern. They could mutually enable service-without-boundaries rather than challenging it.</p>
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Both May Avoid Necessary Directiveness</h4>
+                    <p>Michael chose collaboration over leadership; Matt chose collaboration over leadership. Michael's coaching style is "asking questions they hadn't considered" rather than "pronouncing judgment." Matt leads by facilitating rather than directing.</p>
+                    <p><strong>Risk:</strong> Sometimes Matt may need Michael to simply say "here is what I think you should do" or "this is the decision I believe you should make." Their shared collaborative orientation may prevent the directive moments that would be most helpful.</p>
+                </div>
+
+                <div class="insight-box critical">
+                    <strong>The Pattern:</strong> Their shared virtues create mutual understanding and psychological safety. But their shared under-indexed virtues—courage, decisiveness, advocacy, resilience, clear boundaries—may mean neither pushes the other to develop what both need.
+                </div>
+            </div>
+
+            <div class="canvas-section full-width">
+                <h2>🔄 Complementarity: Where Differences Add Value</h2>
+
+                <div class="complementary-virtue">
+                    <strong>Michael's Humility + Matt's Magnanimity</strong><br>
+                    Michael's humility keeps him learning and curious; Matt's magnanimity allows him to think big. Michael can help Matt examine whether his ambitious vision serves ego or impact. Matt can help Michael recognize when his humility becomes excessive and prevents claiming appropriate authority.
+                </div>
+
+                <div class="complementary-virtue">
+                    <strong>Michael's Advocacy + Matt's Diplomacy</strong><br>
+                    Michael is willing to speak up publicly; Matt works behind scenes. Michael can challenge Matt to consider when public stands are required. Matt can demonstrate to Michael that diplomatic approaches often achieve more at senior levels than advocacy.
+                </div>
+
+                <div class="complementary-virtue">
+                    <strong>Michael's Compassion + Matt's Practical Help</strong><br>
+                    Michael offers emotional connection; Matt offers concrete solutions. When Matt is wrestling with difficult choices, Michael's compassion creates space for emotional processing. When Michael gets lost in empathy, Matt's practical orientation can bring focus to actionable next steps.
+                </div>
+
+                <div class="complementary-virtue">
+                    <strong>Michael's Consistency + Matt's Flexibility</strong><br>
+                    Michael values expressing values consistently; Matt adapts approach to context. Michael can help Matt identify his true non-negotiables—the things that shouldn't flex. Matt can help Michael see when consistency becomes rigidity.
+                </div>
+
+                <div class="complementary-virtue">
+                    <strong>Michael's Self-Criticism + Matt's Self-Compassion</strong><br>
+                    Michael examines shortcomings rigorously; Matt treats himself with kindness. This could be reciprocal development: Michael helping Matt maintain standards, Matt helping Michael develop self-compassion. Or it could create tension if Michael's self-criticism feels judgmental to Matt.
+                </div>
+            </div>
+
+            <div class="canvas-section full-width">
+                <h2>💡 Implications for Working Together</h2>
+
+                <div class="implication-item">
+                    <h4>1. Establish Decision Protocols</h4>
+                    <p>Given both prefer patient deliberation, they should explicitly agree on when decisions need to be made. Otherwise, their shared comfort with ambiguity could enable endless exploration.</p>
+                    <p><strong>Practical:</strong> "By the end of our second session on the next decade, we will have at least narrowed to 2-3 possible directions. We commit to deciding rather than continuing to explore."</p>
+                </div>
+
+                <div class="implication-item">
+                    <h4>2. Name the Service Boundary Issue</h4>
+                    <p>Both recognize service-without-reciprocity as a risk. They should make this an explicit focus of their work together, acknowledging that neither naturally pushes back on this pattern.</p>
+                    <p><strong>Practical:</strong> Make "Where is Matt's Frodo line?" a recurring question. When does service stop being generative and start being depleting? Michael should notice if he's enabling Matt's service orientation rather than challenging it.</p>
+                </div>
+
+                <div class="implication-item">
+                    <h4>3. Contract for Directiveness When Needed</h4>
+                    <p>Michael's natural style is asking questions; Matt's natural preference is collaborative exploration. But sometimes Matt may need Michael to be directive.</p>
+                    <p><strong>Practical:</strong> Matt should signal when he needs direction: "I need you to tell me what you think I should do" or "I need a framework, not more questions." Michael should notice when continued questioning feels like avoidance of taking a stance.</p>
+                </div>
+
+                <div class="implication-item">
+                    <h4>4. Challenge Shared Assumptions</h4>
+                    <p>Because they share so many virtues, they will naturally agree on many judgments. This creates rapport but risks groupthink.</p>
+                    <p><strong>Practical:</strong> Periodically ask "What would someone who values decisiveness over prudence say about this? What would someone who values courage over temperance recommend?" Intentionally seek perspectives that challenge their shared worldview.</p>
+                </div>
+
+                <div class="implication-item">
+                    <h4>5. Leverage Intellectual Partnership</h4>
+                    <p>Both value theoretical wisdom and intellectual curiosity. Their conversations will naturally go deep into frameworks, principles, and underlying patterns.</p>
+                    <p><strong>Practical:</strong> Let the intellectual exploration happen—it energizes both of them. But ensure it translates to practical implications. Michael's coaching note about Matt and Matti: "You both value intellectual curiosity and truthfulness... you both struggle with consistent implementation between sessions." This applies to Michael-Matt as well.</p>
+                </div>
+
+                <div class="implication-item">
+                    <h4>6. Honor the Magnanimity-Humility Difference</h4>
+                    <p>Matt chose magnanimity; Michael chose humility. This difference matters for how Michael positions his role.</p>
+                    <p><strong>Practical:</strong> Matt may want Michael to be more authoritative—to leverage his expertise and experience more visibly. Michael should resist excessive humility that undermines his value. Matt has chosen to work with Michael because of what Michael knows, not just his questioning skill.</p>
+                </div>
+
+                <div class="implication-item">
+                    <h4>7. Use Timeline Exercise to Surface Change Patterns</h4>
+                    <p>Michael's email noted "as we get older, what we want changes" and "I doubt that what you want will remain consistent over the next ten years."</p>
+                    <p><strong>Practical:</strong> The parallel personal and professional timelines will be crucial. They should look for: When did virtues preferences likely shift? What life events corresponded with changes in what mattered? What does the pattern suggest about the next evolution?</p>
+                </div>
+
+                <div class="implication-item">
+                    <h4>8. Address the Courage Gap Explicitly</h4>
+                    <p>Both chose temperance over courage, prudence over decisiveness, patience over righteous indignation, acceptance over resilience. Neither naturally pushes toward bold action.</p>
+                    <p><strong>Practical:</strong> They should explicitly ask: "Where might courage be required in Matt's next decade? What bold moves are we avoiding discussing because we're both comfortable with patient deliberation?" Consider bringing in external perspectives that challenge their shared temperance.</p>
+                </div>
+
+                <div class="implication-item">
+                    <h4>9. Recognize Flexibility-Consistency Tension</h4>
+                    <p>Michael values consistency; Matt values flexibility. This will surface when discussing Matt's non-negotiables.</p>
+                    <p><strong>Practical:</strong> Michael may push Matt to define clear principles he won't compromise. Matt may resist this as constraining. They should discuss: What are Matt's true non-negotiables versus where he appropriately adapts? How does he communicate his core commitments while maintaining flexibility in approach?</p>
+                </div>
+
+                <div class="implication-item">
+                    <h4>10. Plan for Mutual Development</h4>
+                    <p>This isn't just about Matt's development. Michael will also learn and evolve through this engagement.</p>
+                    <p><strong>Practical:</strong> Michael should reflect after sessions: What am I learning about my own virtues patterns? Where is Matt demonstrating virtues I under-index on? How might working with Matt develop my own character? Matt's self-compassion might model something Michael needs. Matt's magnanimity might inspire Michael to claim more authority.</p>
+                </div>
+            </div>
+
+            <div class="canvas-section full-width">
+                <h2>🎯 Working Principles for This Engagement</h2>
+
+                <div class="working-principles">
+                    <h3>Explicit Agreements to Make Their Partnership Most Effective</h3>
+
+                    <div class="principle-item">
+                        <strong>1. Honor Complexity, But Decide</strong><br>
+                        Both are comfortable with ambiguity and patient deliberation. This is a strength—but they should agree on decision timelines to prevent endless exploration. "We will explore thoroughly AND we will decide by [date]."
+                    </div>
+
+                    <div class="principle-item">
+                        <strong>2. Truth-Telling with Compassion</strong><br>
+                        Both value truthfulness highly. Michael has noted his concern about "excessive truthfulness causing damage." Matt's note suggests he shares this concern. They should agree: total honesty, but always delivered with care for impact.
+                    </div>
+
+                    <div class="principle-item">
+                        <strong>3. Service With Boundaries</strong><br>
+                        Both have the "Frodo problem"—service orientation that can become self-sacrifice. They should make monitoring this an explicit part of their work. Neither should enable the other's service-without-reciprocity.
+                    </div>
+
+                    <div class="principle-item">
+                        <strong>4. Intellectual Depth With Practical Application</strong><br>
+                        Both love theoretical wisdom and intellectual curiosity. Let the depth happen—it's energizing for both. But always ask: "So what? What does this mean for Matt's decisions? What action does this insight suggest?"
+                    </div>
+
+                    <div class="principle-item">
+                        <strong>5. Question Shared Assumptions</strong><br>
+                        Their remarkable alignment creates natural rapport but risks groupthink. Periodically ask: "What would someone who values [opposite virtue] say?" Seek perspectives that challenge their shared worldview.
+                    </div>
+
+                    <div class="principle-item">
+                        <strong>6. Directiveness on Request</strong><br>
+                        Michael's default is questions; Matt's comfort is collaborative exploration. But Matt should feel free to ask: "What do you think I should do?" And Michael should trust his expertise enough to answer directly when asked.
+                    </div>
+
+                    <div class="principle-item">
+                        <strong>7. Courage as Compensatory Focus</strong><br>
+                        Both under-index on courage, decisiveness, and advocacy. This should be an explicit developmental focus—not to change who they are, but to expand their range when circumstances demand it.
+                    </div>
+
+                    <div class="principle-item">
+                        <strong>8. Mutual Learning Expectation</strong><br>
+                        This is not just Michael helping Matt. Both will learn and develop through this work. They should reflect together on what they're learning about virtue, leadership, and the next life stage.
+                    </div>
+                </div>
+            </div>
+
+            <div class="canvas-section full-width">
+                <h2>🔮 Specific Focus Areas for "Naming the Next Decade"</h2>
+
+                <div class="comparison-grid">
+                    <div class="implication-item">
+                        <h4>The Service-Reciprocity Question</h4>
+                        <p>Both identified this as most difficult choice. Both noted risks. This should be central to Matt's next decade planning:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Where has Matt's service orientation meant deferring personal ambitions?</li>
+                            <li>Does the next decade require reclaiming some of those ambitions?</li>
+                            <li>How can Matt maintain service orientation while ensuring reciprocity?</li>
+                            <li>What roles or contexts would naturally provide more reciprocity?</li>
+                        </ul>
+                    </div>
+
+                    <div class="implication-item">
+                        <h4>The Magnanimity-Humility Balance</h4>
+                        <p>Matt chose magnanimity; Michael chose humility. This difference illuminates a key question:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>What does Matt's magnanimity want to achieve?</li>
+                            <li>What "great achievements" does he want to inspire others toward?</li>
+                            <li>Is this about corporate ambition, industry transformation, or something else?</li>
+                            <li>How does Michael's humility help or hinder exploring Matt's ambitious vision?</li>
+                        </ul>
+                    </div>
+
+                    <div class="implication-item">
+                        <h4>The Courage Development Question</h4>
+                        <p>Both consistently chose temperance over courage, prudence over decisiveness. This shared under-indexing should be examined:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Where might Matt's next decade require more courage?</li>
+                            <li>What bold moves are worth considering that temperance discourages?</li>
+                            <li>When has Matt's prudence meant missing opportunities?</li>
+                            <li>What would courage look like at Matt's level and life stage?</li>
+                        </ul>
+                    </div>
+
+                    <div class="implication-item">
+                        <h4>The Contentment-Ambition Evolution</h4>
+                        <p>Both chose contentment AND ambition—sophisticated but potentially difficult to maintain:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>What is Matt ambitious about NOW versus ten years ago?</li>
+                            <li>What does contentment require at this life stage?</li>
+                            <li>How do ambition and contentment need to evolve over the next decade?</li>
+                            <li>What goals are worth pursuing without sacrificing contentment?</li>
+                        </ul>
+                    </div>
+
+                    <div class="implication-item">
+                        <h4>The Flexibility-Consistency Tension</h4>
+                        <p>Michael values consistency; Matt values flexibility. This difference matters for Matt's next decade:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>What are Matt's true non-negotiables—the things that shouldn't flex?</li>
+                            <li>How does he communicate core commitments while adapting approach?</li>
+                            <li>Does his flexibility enable effectiveness or create confusion about what he stands for?</li>
+                            <li>What would appropriate consistency look like without rigidity?</li>
+                        </ul>
+                    </div>
+
+                    <div class="implication-item">
+                        <h4>The Timeline Pattern Recognition</h4>
+                        <p>Michael's email suggests creating parallel timelines to surface how priorities shift. Key questions:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>When did Matt's virtues preferences likely change?</li>
+                            <li>What life events corresponded with shifts in what mattered?</li>
+                            <li>What does the pattern of change suggest about the next evolution?</li>
+                            <li>Are professional and personal changes synchronized or independent?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="canvas-section full-width">
+                <h2>⚠️ Risks to Monitor</h2>
+
+                <div class="warning-box">
+                    <h4>1. Endless Exploration Without Decision</h4>
+                    <p><strong>Risk:</strong> Both are so comfortable with ambiguity and patient deliberation that they never push toward decision. The timeline exercise becomes interesting analysis but doesn't produce clarity about next steps.</p>
+                    <p><strong>Mitigation:</strong> Agree explicitly on decision timelines. "By end of second session, we will have identified 2-3 possible directions. By end of third session, we will have chosen one to pursue."</p>
+                </div>
+
+                <div class="warning-box">
+                    <h4>2. Mutual Enabling of Service Without Boundaries</h4>
+                    <p><strong>Risk:</strong> Both have the "Frodo problem." Neither may adequately challenge the other because they share the pattern. Matt's service orientation continues unchecked because Michael's service orientation makes him reluctant to push.</p>
+                    <p><strong>Mitigation:</strong> Make this explicit. "We both struggle with this. We agree to call it out when we see it in each other. Michael, your job is to notice when I'm serving past the point of wisdom."</p>
+                </div>
+
+                <div class="warning-box">
+                    <h4>3. Insufficient Challenge Due to Alignment</h4>
+                    <p><strong>Risk:</strong> Their 14 shared virtues create natural agreement and rapport. This feels good but may prevent the productive discomfort that generates insight. They affirm each other's perspectives rather than challenging them.</p>
+                    <p><strong>Mitigation:</strong> Intentionally seek contrary perspectives. "What would someone who values decisiveness over prudence say? What would someone who values courage over temperance recommend? What are we not seeing because we think so similarly?"</p>
+                </div>
+
+                <div class="warning-box">
+                    <h4>4. Under-Developing Courage and Advocacy</h4>
+                    <p><strong>Risk:</strong> Both under-index on courage, decisiveness, advocacy, resilience. Neither naturally pushes the other toward bold action. Matt's next decade may require these virtues but neither Michael nor Matt naturally cultivates them.</p>
+                    <p><strong>Mitigation:</strong> Make courage development an explicit focus. Bring in external perspectives. Ask: "Where might this plan be too cautious? What are we avoiding because we're both comfortable with patient deliberation?"</p>
+                </div>
+
+                <div class="warning-box">
+                    <h4>5. Excessive Intellectual Exploration</h4>
+                    <p><strong>Risk:</strong> Both love theoretical wisdom and intellectual curiosity. Conversations could stay in fascinating exploration of frameworks and principles without translating to practical decisions and actions.</p>
+                    <p><strong>Mitigation:</strong> After intellectual exploration, always ask "So what? What does this mean for Matt's choices? What action does this understanding suggest?" Ensure sessions end with concrete next steps, not just enriched understanding.</p>
+                </div>
+            </div>
+
+            <div class="canvas-section full-width">
+                <h2>🎁 Unique Gifts This Partnership Offers</h2>
+
+                <div class="insight-box synergy">
+                    <h3>What Makes This Coaching Relationship Distinctive</h3>
+                    
+                    <p style="margin-bottom: 15px;"><strong>Rare Mutual Understanding:</strong> The 14 shared virtues create immediate deep rapport. Matt won't have to explain or justify his decision-making style—Michael intuitively understands it because he shares it. This allows getting quickly to substantive questions rather than building basic understanding.</p>
+
+                    <p style="margin-bottom: 15px;"><strong>Intellectual Partnership:</strong> Both value theoretical wisdom and intellectual curiosity highly. Their conversations will go deeper into frameworks, principles, and underlying patterns than typical coaching relationships. This is energizing for both.</p>
+
+                    <p style="margin-bottom: 15px;"><strong>Service Without Ego:</strong> Both chose service over reciprocity, collaboration over leadership. Neither brings ego that needs managing. Michael genuinely wants Matt's success more than his own visibility; Matt will recognize and value this.</p>
+
+                    <p style="margin-bottom: 15px;"><strong>Shared Ambition-Contentment Wisdom:</strong> Both want meaningful impact without unsustainable effort. Neither will push Matt toward relentless achievement or guilt him about appropriate boundaries. They can explore ambitious goals within sustainable frameworks.</p>
+
+                    <p style="margin-bottom: 15px;"><strong>Truthfulness + Open-mindedness:</strong> Both committed to honest exploration while remaining genuinely open to reconsidering positions. This creates psychological safety for examining difficult questions without defensiveness.</p>
+
+                    <p style="margin-bottom: 15px;"><strong>Complementary Differences:</strong> The six differences (humility-magnanimity, compassion-practical help, advocacy-diplomacy, self-criticism-self-compassion, consistency-flexibility) create productive tension without fundamental misalignment. These differences add value rather than create conflict.</p>
+                </div>
+            </div>
+
+            <div class="canvas-section full-width" style="background: linear-gradient(135deg, #f8f9ff, #fff8f9);">
+                <h2>🌟 In Summary: The Michael-Matt Dynamic</h2>
+
+                <div class="archetype-box">
+                    <h3>The Reflective Servant Coaching The Wise Steward</h3>
+                    <p style="margin-top: 15px;">Two leaders who have learned to lead through facilitating rather than dominating, who value understanding over premature action, who serve others' success generously, and who want their work to matter without sacrificing their lives to achieve it.</p>
+                </div>
+
+                <div class="insight-box synergy">
+                    <strong>Their Shared Foundation:</strong> Patient deliberation, theoretical wisdom, intellectual curiosity, service orientation, truthfulness, collaborative approach, open-mindedness, ambition-contentment balance, impact focus, self-acceptance.
+                </div>
+
+                <div class="insight-box tension">
+                    <strong>Their Productive Differences:</strong> Michael's humility-compassion-advocacy-self-criticism-consistency versus Matt's magnanimity-practical help-diplomacy-self-compassion-flexibility.
+                </div>
+
+                <div class="insight-box critical">
+                    <strong>Their Shared Development Edge:</strong> Both under-index on courage, decisiveness, advocacy, resilience, and clear service boundaries. This is where they must consciously compensate to ensure Matt develops the range he needs for his next decade.
+                </div>
+
+                <div class="quote" style="margin-top: 20px;">
+                    "As we get older, what we want changes. Our values and virtues come more into play." — Michael Smith
+                </div>
+
+                <div class="quote">
+                    "Let's do some thinking about naming the next decade and start to think through professional and personal goals." — Matt Kimble
+                </div>
+
+                <p style="margin-top: 25px; font-size: 1.05em; line-height: 1.8;">This virtues analysis reveals a coaching partnership with remarkable alignment in worldview and values, sufficient difference to create productive tension, and shared blind spots that will require conscious attention. The work ahead is not about fundamental transformation but about helping Matt think clearly about how his established character patterns—demonstrated through decades of leadership—can best serve the goals and meanings he wants for his next chapter.</p>
+
+                <p style="margin-top: 15px; font-size: 1.05em; line-height: 1.8; font-style: italic;">The question is not who Matt should become, but what he wants his existing capacities to create—and whether that requires expanding his virtues range in specific, strategic ways.</p>
+            </div>
+        </div>
     </div>
-  </section>
-
-  <!-- Vision & Drivers -->
-  <!-- ======================= -->
-  <div class="grid-2">
-    <!-- Long-Term Vision Card -->
-    <section class="card">
-      <h2>Long-Term Vision<br><span style="color:var(--grey);font-size:0.85em;">(5–10 Years)</span></h2>
-      <ul>
-        <li>Pursue fulfilling roles that balance impact and personal wellbeing</li>
-        <li>Maintain high energy and learning across changing professional seasons</li>
-        <li>Contribute strategically to sport and community leadership</li>
-      </ul>
-    </section>
-
-    <!-- Key Drivers & Anchors Card -->
-    <section class="card">
-      <h2>Key Drivers &amp; Anchors</h2>
-      <ul>
-        <li>Core values: Integrity, learning, service, adaptability</li>
-        <li>Sustained motivation from problem-solving, relationships, and purposeful challenge</li>
-        <li>Clear sense of “enough” and commitment to family, craft, and growth</li>
-      </ul>
-    </section>
-  </div>
-
-  <!-- Key Insights from Session -->
-  <!-- ========================== -->
-  <section class="card">
-    <h2>Key Insights from Session</h2>
-    <div class="column-list">
-      <ul class="insight-list">
-        <li>
-          Season of shift: moving beyond achievement metrics
-          <div class="sub-bullet">Desire for evolved legacy (not just titles or status)</div>
-        </li>
-        <li>
-          Energy patterns are closely tied to learning and “third spaces”
-          <div class="sub-bullet">Recognised high/low energy triggers</div>
-        </li>
-        <li>
-          Portfolio approach to work sustains engagement and reduces fatigue
-        </li>
-      </ul>
-      <ul class="insight-list">
-        <li>
-          Tension between ambition and sense of “enough”
-          <div class="sub-bullet">Need for clearer boundary-setting</div>
-        </li>
-        <li>
-          Trade-offs required between breadth of influence and depth of mastery
-        </li>
-        <li>
-          Balancing stewardship with personal renewal
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Focus for This Series -->
-  <!-- ========================== -->
-  <section class="card">
-    <h2>Focus for This Series</h2>
-    <div style="margin-bottom:0.55em;">
-      Key Developmental Theme: <span style="color:var(--accent);">How to sustain performance, learning, and energy in the “back third” of career</span>
-    </div>
-    <ul>
-      <li>Clarify sources and limits of energy, learning, and renewal</li>
-      <li>Define a “Good Decade” and actionable milestones</li>
-      <li>Build intentional transitions for vitality and impact</li>
-    </ul>
-    <!-- KPI badges -->
-    <div class="mini-badges">
-      <span class="mini-badge positive">Energy ≥ 7/10</span>
-      <span class="mini-badge">2 learning inputs/quarter</span>
-      <span class="mini-badge">Weekly check-in (self/coach)</span>
-    </div>
-  </section>
-
-  <!-- Action Plan Table -->
-  <!-- ========================== -->
-  <section class="card">
-    <h2>Action Plan</h2>
-    <table class="action-table">
-      <thead>
-        <tr>
-          <th>Action</th>
-          <th>Purpose</th>
-          <th>Owner</th>
-          <th>Due Date</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Draft “Good Decade” outline</td>
-          <td>Clarify long-term direction and define anchors</td>
-          <td>Matt</td>
-          <td>24 Nov 2025</td>
-        </tr>
-        <tr>
-          <td>Complete Even Swaps table</td>
-          <td>Make key trade-offs explicit and visible</td>
-          <td>Matt</td>
-          <td>24 Nov 2025</td>
-        </tr>
-        <tr>
-          <td>Log high/low energy moments</td>
-          <td>Map triggers and patterns for coaching</td>
-          <td>Matt</td>
-          <td>Weekly</td>
-        </tr>
-        <tr>
-          <td>Trial a “third space” activity</td>
-          <td>Boost renewal and creative thinking</td>
-          <td>Matt</td>
-          <td>By next session</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
-
-  <!-- Decision Framework -->
-  <!-- ======================= -->
-  <section class="card">
-    <h2>Decision Framework</h2>
-    <div>
-      <strong>Even Swaps</strong>: Structured comparison of options by actively trading one attribute for another, clarifying values and necessary trade-offs.
-    </div>
-    <ul>
-      <li>Identify criteria that matter for decision</li>
-      <li>Articulate acceptable “swaps” between priorities</li>
-      <li>Reduce each option to comparable outcomes</li>
-      <li>Focus on values fit, not just outcomes</li>
-    </ul>
-  </section>
-
-  <!-- Measures & Signals -->
-  <!-- ======================= -->
-  <section class="card">
-    <h2>Measures &amp; Signals</h2>
-    <ul>
-      <li>Fortnightly energy self-score</li>
-      <li>Learning engagement tracked quarterly</li>
-      <li>Mix of project/role exposures each season</li>
-      <li>Reflective check-ins documented</li>
-    </ul>
-  </section>
-
-  <!-- Reflection Questions -->
-  <section class="card">
-    <h2>Reflection Questions</h2>
-    <ul>
-      <li>What would “enough” look like at this stage?</li>
-      <li>Where are you most alive and curious?</li>
-      <li>What risks are worth taking now?</li>
-      <li>What roles or environments energise you most?</li>
-      <li>How will you know progress feels real?</li>
-    </ul>
-  </section>
-
-  <!-- Next Session Plan -->
-  <section class="card">
-    <h2>Next Session Plan</h2>
-    <ol>
-      <li>Review “Good Decade” outline and energy logs</li>
-      <li>Work through Even Swaps perspectives</li>
-      <li>Check-in on third-space activity experiment</li>
-      <li>Align on next-phase learning or challenge</li>
-    </ol>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    Prepared by Michael Smith &middot; This canvas evolves with the work.<br>
-    Updated 10 November 2025
-  </footer>
-</div>
 </body>
 </html>
